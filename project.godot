@@ -1,0 +1,50 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="cook_app"
+run/main_scene="uid://bxkr6cjs1mffy"
+config/features=PackedStringArray("4.4", "Mobile")
+config/icon="res://icon.svg"
+
+[autoload]
+
+Global="*res://MainScripts/Global.gd"
+EventBus="*res://MainScripts/EventBus.gd"
+
+[display]
+
+window/size/viewport_width=1080
+window/size/viewport_height=1920
+window/size/initial_position_type=0
+window/size/window_width_override=540
+window/size/window_height_override=960
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=1
+
+[file_customization]
+
+folder_colors={
+"res://Assets/": "red",
+"res://ComponentsScenes/": "green",
+"res://ComponentsScripts/": "green",
+"res://MainScenes/": "purple",
+"res://MainScripts/": "purple",
+"res://UIScenes/": "blue",
+"res://UIScripts/": "blue"
+}
+
+[rendering]
+
+renderer/rendering_method="mobile"
+2d/snap/snap_2d_transforms_to_pixel=true
+2d/snap/snap_2d_vertices_to_pixel=true

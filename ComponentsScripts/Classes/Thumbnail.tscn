@@ -1,0 +1,57 @@
+[gd_scene load_steps=3 format=3 uid="uid://cn4p2hrww3gps"]
+
+[ext_resource type="FontFile" uid="uid://7hbw404ideix" path="res://Assets/UI/fonts/Coiny-Regular.ttf" id="1_2e1ae"]
+[ext_resource type="Script" uid="uid://bbu5cnfcas64y" path="res://ComponentsScripts/Classes/Thumbnail.gd" id="1_iqkrq"]
+
+[node name="Thumbnail" type="Control"]
+z_index = 1
+custom_minimum_size = Vector2(400, 400)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 400.0
+offset_bottom = 400.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_iqkrq")
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Button"]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.454524, 0.454524, 0.454524, 1)
+
+[node name="Margin" type="MarginContainer" parent="Button"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 20
+
+[node name="Label" type="Label" parent="Button/Margin"]
+custom_minimum_size = Vector2(50, 150)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_constants/line_spacing = 15
+theme_override_fonts/font = ExtResource("1_2e1ae")
+theme_override_font_sizes/font_size = 40
+text = "Recipe Name"
+autowrap_mode = 2
+clip_text = true
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

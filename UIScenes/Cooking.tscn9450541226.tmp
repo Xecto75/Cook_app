@@ -1,0 +1,210 @@
+[gd_scene load_steps=5 format=3 uid="uid://ldmj7xcf3njx"]
+
+[ext_resource type="Script" uid="uid://p2575v7p0g8f" path="res://UIScripts/Cooking.gd" id="1_c5uvk"]
+[ext_resource type="PackedScene" uid="uid://cywykcnouwq4u" path="res://Animation/AnimationScene.tscn" id="2_7md83"]
+[ext_resource type="Texture2D" uid="uid://btunjxrj5qgeg" path="res://Assets/UI/icons/back_icon.png" id="2_gfs60"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gfs60"]
+bg_color = Color(0.589096, 0.589096, 0.589095, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[node name="Cooking" type="Control"]
+custom_minimum_size = Vector2(1080, 1920)
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_c5uvk")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Header" type="Control" parent="VBox"]
+custom_minimum_size = Vector2(0, 400)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="VBox/Header"]
+custom_minimum_size = Vector2(0, 280)
+layout_mode = 2
+offset_top = 120.0
+offset_right = 1080.0
+offset_bottom = 257.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 100
+text = "Cooking"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Body" type="Control" parent="VBox"]
+z_index = 10
+custom_minimum_size = Vector2(0, 1000)
+layout_mode = 2
+
+[node name="AnimationScene" parent="VBox/Body" instance=ExtResource("2_7md83")]
+z_index = 10
+layout_mode = 1
+
+[node name="PrepSpawnPoint" parent="VBox/Body/AnimationScene" index="3"]
+position = Vector2(231, 763)
+
+[node name="CounterCenterPoint" parent="VBox/Body/AnimationScene" index="4"]
+position = Vector2(533, 448)
+
+[node name="StovePanPoint" parent="VBox/Body/AnimationScene" index="5"]
+position = Vector2(743, 634)
+
+[node name="CuttingBoardPoint" parent="VBox/Body/AnimationScene" index="6"]
+position = Vector2(531, 309)
+
+[node name="CuttingScene" parent="VBox/Body/AnimationScene" index="8"]
+visible = true
+
+[node name="TempThumb" parent="VBox/Body/AnimationScene/Control" index="1"]
+rotation = -2.69304
+
+[node name="HBox" type="HBoxContainer" parent="VBox/Body"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -200.0
+offset_right = 800.0
+grow_vertical = 0
+
+[node name="Control" type="Control" parent="VBox"]
+z_index = 50
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ColorRect" type="ColorRect" parent="VBox/Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.78546, 0.722749, 0.828235, 1)
+
+[node name="HBox" type="HBoxContainer" parent="VBox/Control"]
+layout_mode = 0
+offset_right = 1080.0
+offset_bottom = 508.0
+size_flags_vertical = 3
+theme_override_constants/separation = 80
+alignment = 1
+
+[node name="prevButton" type="Button" parent="VBox/Control/HBox"]
+custom_minimum_size = Vector2(300, 200)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 60
+text = "Previous
+"
+
+[node name="NextButton" type="Button" parent="VBox/Control/HBox"]
+custom_minimum_size = Vector2(300, 200)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 60
+text = "Next"
+
+[node name="back" type="Button" parent="."]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 0
+size_flags_horizontal = 0
+size_flags_vertical = 0
+icon = ExtResource("2_gfs60")
+icon_alignment = 1
+expand_icon = true
+
+[node name="Panel" type="Panel" parent="."]
+visible = false
+custom_minimum_size = Vector2(500, 400)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -360.0
+offset_right = 250.0
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_gfs60")
+
+[node name="Label" type="Label" parent="Panel"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -203.0
+offset_top = 50.0
+offset_right = 203.0
+offset_bottom = 191.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 50
+text = "Are you sure you
+want to quit ?"
+horizontal_alignment = 1
+
+[node name="ConfirmButton" type="Button" parent="Panel"]
+custom_minimum_size = Vector2(120, 80)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -170.0
+offset_top = -100.0
+offset_right = -50.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Yes
+"
+
+[node name="CancelButton" type="Button" parent="Panel"]
+custom_minimum_size = Vector2(120, 80)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = 50.0
+offset_top = -100.0
+offset_right = 170.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "No"
+
+[connection signal="pressed" from="VBox/Control/HBox/prevButton" to="." method="_on_prev_button_pressed"]
+[connection signal="pressed" from="VBox/Control/HBox/NextButton" to="." method="_on_next_button_pressed"]
+[connection signal="pressed" from="back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="Panel/ConfirmButton" to="." method="_on_confirm_button_pressed"]
+[connection signal="pressed" from="Panel/CancelButton" to="." method="_on_cancel_button_pressed"]
+
+[editable path="VBox/Body/AnimationScene"]

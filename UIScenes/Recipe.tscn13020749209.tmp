@@ -1,0 +1,96 @@
+[gd_scene load_steps=3 format=3 uid="uid://q353p0t8nkty"]
+
+[ext_resource type="Script" uid="uid://cdi2ftp6mni7n" path="res://UIScripts/Recipe.gd" id="1_on150"]
+[ext_resource type="FontFile" uid="uid://7hbw404ideix" path="res://Assets/UI/fonts/Coiny-Regular.ttf" id="2_icdks"]
+
+[node name="Recipe" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_on150")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Scroll" type="ScrollContainer" parent="."]
+layout_mode = 0
+offset_right = 1080.0
+offset_bottom = 1920.0
+
+[node name="Vbox" type="VBoxContainer" parent="Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Thumbnail" type="Control" parent="Scroll/Vbox"]
+custom_minimum_size = Vector2(0, 500)
+layout_mode = 2
+
+[node name="Button" type="Button" parent="Scroll/Vbox/Thumbnail"]
+layout_mode = 2
+offset_top = -12.0
+offset_right = 1080.0
+offset_bottom = -4.0
+
+[node name="Margin" type="MarginContainer" parent="Scroll/Vbox/Thumbnail"]
+layout_mode = 0
+offset_top = 4.0
+offset_right = 40.0
+offset_bottom = 44.0
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+
+[node name="recipeTitle" type="Label" parent="Scroll/Vbox/Thumbnail/Margin"]
+custom_minimum_size = Vector2(900, 150)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_icdks")
+theme_override_font_sizes/font_size = 80
+text = "Recipe Name"
+autowrap_mode = 2
+
+[node name="recipeImage" type="TextureRect" parent="Scroll/Vbox/Thumbnail"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Margin" type="MarginContainer" parent="Scroll/Vbox"]
+layout_mode = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 50
+
+[node name="Ingredients" type="VBoxContainer" parent="Scroll/Vbox/Margin"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Margin" type="MarginContainer" parent="Scroll/Vbox/Margin/Ingredients"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+
+[node name="ingredients" type="Label" parent="Scroll/Vbox/Margin/Ingredients/Margin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 50
+text = "Ingredients"
+
+[node name="Hbox" type="HBoxContainer" parent="Scroll/Vbox"]
+layout_mode = 2
+alignment = 1
+
+[node name="StartButton" type="Button" parent="Scroll/Vbox/Hbox"]
+custom_minimum_size = Vector2(400, 100)
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Start Recipe"
+
+[connection signal="pressed" from="Scroll/Vbox/Hbox/StartButton" to="." method="_on_start_button_pressed"]
