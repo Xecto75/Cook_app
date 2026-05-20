@@ -7,6 +7,8 @@ var recipe: Recipe
 @onready var recipe_image = $Scroll/Vbox/Thumbnail/recipeImage
 
 func setup(_recipe: Recipe):
+	var font = load("res://Assets/UI/fonts/Roboto-VariableFont_wdth,wght.ttf")
+	
 	recipe = _recipe
 	
 	recipe_image.texture = recipe.image
@@ -30,6 +32,7 @@ func setup(_recipe: Recipe):
 		ing_name.text = ingredient.name
 		ing_name.add_theme_color_override("font_color", Color("#111111"))
 		ing_name.add_theme_font_size_override("font_size", 40)
+		ing_name.add_theme_font_override("font", font)
 		
 		# ✅ FORMAT QUANTITY + UNIT
 		var unit_str := ""
@@ -44,6 +47,7 @@ func setup(_recipe: Recipe):
 		ing_qte.text = str(ingredient.quantity) + unit_str
 		ing_qte.add_theme_color_override("font_color", Color("#111111"))
 		ing_qte.add_theme_font_size_override("font_size", 40)
+		ing_qte.add_theme_font_override("font", font)
 
 		hbox.add_child(ing_img)
 		hbox.add_child(ing_name)

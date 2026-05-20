@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://1yioyunqi8yu"]
+
+[ext_resource type="Texture2D" uid="uid://dwqeuiirhmll8" path="res://Assets/UI/Thumbnails/bolognese_spaghetti.png" id="1_fcppq"]
+
+[node name="Test" type="TextureRect"]
+custom_minimum_size = Vector2(1080, 800)
+offset_right = 1080.0
+offset_bottom = 600.0
+texture = ExtResource("1_fcppq")
+expand_mode = 1

@@ -1,6 +1,7 @@
-[gd_scene load_steps=2 format=3 uid="uid://dgciaeo08sl5d"]
+[gd_scene load_steps=3 format=3 uid="uid://dgciaeo08sl5d"]
 
 [ext_resource type="Script" uid="uid://b8caw2fwdx3cb" path="res://UIScripts/Home.gd" id="1_8nfyg"]
+[ext_resource type="FontFile" uid="uid://7hbw404ideix" path="res://Assets/UI/fonts/Coiny-Regular.ttf" id="2_3jodx"]
 
 [node name="Home" type="Control"]
 custom_minimum_size = Vector2(1080, 1920)
@@ -33,6 +34,7 @@ custom_minimum_size = Vector2(0, 150)
 layout_mode = 2
 size_flags_vertical = 0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_3jodx")
 theme_override_font_sizes/font_size = 80
 text = "Recipes"
 horizontal_alignment = 1

@@ -1,8 +1,15 @@
-[gd_scene load_steps=5 format=3 uid="uid://ldmj7xcf3njx"]
+[gd_scene load_steps=9 format=3 uid="uid://ldmj7xcf3njx"]
 
 [ext_resource type="Script" uid="uid://p2575v7p0g8f" path="res://UIScripts/Cooking.gd" id="1_c5uvk"]
 [ext_resource type="PackedScene" uid="uid://cywykcnouwq4u" path="res://Animation/AnimationScene.tscn" id="2_7md83"]
 [ext_resource type="Texture2D" uid="uid://btunjxrj5qgeg" path="res://Assets/UI/icons/back_icon.png" id="2_gfs60"]
+[ext_resource type="FontFile" uid="uid://wiakvsj8j6ty" path="res://Assets/UI/fonts/Roboto-VariableFont_wdth,wght.ttf" id="2_hqcbf"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_70d1r"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hqcbf"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_d8jyb"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gfs60"]
 bg_color = Color(0.925731, 0.341891, 0.626788, 1)
@@ -45,6 +52,7 @@ offset_right = 1080.0
 offset_bottom = 257.0
 grow_horizontal = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_hqcbf")
 theme_override_font_sizes/font_size = 100
 text = "Cooking"
 horizontal_alignment = 1
@@ -66,12 +74,18 @@ position = Vector2(231, 763)
 position = Vector2(533, 448)
 
 [node name="StovePanPoint" parent="VBox/Body/AnimationScene" index="5"]
-position = Vector2(743, 634)
+position = Vector2(743, 583)
 
 [node name="CuttingBoardPoint" parent="VBox/Body/AnimationScene" index="6"]
 position = Vector2(531, 309)
 
+[node name="CounterScene" parent="VBox/Body/AnimationScene" index="7"]
+visible = true
+
 [node name="CuttingScene" parent="VBox/Body/AnimationScene" index="8"]
+visible = true
+
+[node name="OvenScene" parent="VBox/Body/AnimationScene" index="10"]
 visible = true
 
 [node name="TempThumb" parent="VBox/Body/AnimationScene/Control" index="1"]
@@ -116,6 +130,7 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_hqcbf")
 theme_override_font_sizes/font_size = 60
 text = "Previous
 "
@@ -126,6 +141,7 @@ layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_hqcbf")
 theme_override_font_sizes/font_size = 60
 text = "Next"
 
@@ -134,12 +150,16 @@ custom_minimum_size = Vector2(120, 120)
 layout_mode = 0
 size_flags_horizontal = 0
 size_flags_vertical = 0
+theme_override_styles/hover = SubResource("StyleBoxEmpty_70d1r")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_hqcbf")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_d8jyb")
 icon = ExtResource("2_gfs60")
 icon_alignment = 1
 expand_icon = true
 
 [node name="Panel" type="Panel" parent="."]
 process_mode = 2
+visible = false
 z_index = 100
 custom_minimum_size = Vector2(500, 400)
 layout_mode = 1

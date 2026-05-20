@@ -232,11 +232,7 @@ func _on_cancel_button_pressed() -> void:
 
 
 func _on_confirm_button_pressed() -> void:
-	var packed = preload("res://UIScenes/Recipe.tscn")
-	print(packed)
-
-	var scene = packed.instantiate()
-	print(scene)
+	var scene = load("res://UIScenes/Recipe.tscn").instantiate()
 
 	if scene == null:
 		push_error("Failed to instantiate Recipe.tscn")

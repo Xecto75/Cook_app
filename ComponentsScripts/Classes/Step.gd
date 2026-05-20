@@ -30,7 +30,7 @@ func activate():
 		match action.type:
 			Global.actions.ADD:
 				var old_ingredients = action.container.ingredients.duplicate()
-				add.execute(action.ingredients, action.opacity, action.color, action.container)
+				add.execute(action.ingredients, action.opacity, action.container)
 				EventBus.add_requested.emit(action.ingredients, action.container, old_ingredients)
 
 			Global.actions.COOK:
@@ -57,6 +57,5 @@ func activate():
 			Global.actions.SERVE:
 				serve.execute(action.ingredients, action.container)
 				EventBus.serve_requested.emit(action.ingredients, action.container)
-		
 	
 	

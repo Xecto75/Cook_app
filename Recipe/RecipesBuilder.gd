@@ -19,13 +19,14 @@ static func get_fake_recipes() -> Array[Recipe]:
 		fake("Caesar Salad"),
 		fake("Fried Rice"),
 		fake("Omelette"),
-		fake("Mac and Cheese"),
+		bolognese_spaghetti(),
+		garlic_soy_chicken_bowl(),
 		fake("Tuna Sandwich"),
 		fake("Veggie Wrap"),
 		fake("BBQ Chicken"),
 		fake("Shrimp Pasta"),
 		fake("Tomato Bruschetta"),
-		fake("French Toast"),
+		creamy_tomato_soup(),
 		fake("Chicken Curry"),
 		fake("Fish Tacos"),
 		fake("Stuffed Peppers"),
@@ -61,7 +62,6 @@ static func fake(name: String) -> Recipe:
 
 
 static func bolognese_spaghetti() -> Recipe:
-	var img = load("res://Assets/UI/Thumbnails/bolognese_spaghetti.png")
 	var ground_beef = Ingredient.new(Ingredient.Types.ground_beef, load("res://Assets/Ingredients/ground_beef.png"), 300, Global.units.GRAM)
 	var onion = Ingredient.new(Ingredient.Types.yellow_onion, load("res://Assets/Ingredients/onion.png"), 1, Global.units.UNIT)
 	var garlic = Ingredient.new(Ingredient.Types.garlic, load("res://Assets/Ingredients/garlic.png"), 3, Global.units.UNIT)
@@ -217,7 +217,7 @@ static func bolognese_spaghetti() -> Recipe:
 	return Recipe.new(
 		"Bolognese Spaghetti",
 		"Slow layered meat sauce with pasta.",
-		img,
+		load("res://Assets/UI/Thumbnails/bolognese_spaghetti.png"),
 		[ground_beef, onion, garlic, tomato, spaghetti, oil, salt, pepper, milk, water],
 		[s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17, s18, s19, s20, s21, s22, s23, s24, s25, s26, s27, s28]
 	)
@@ -342,117 +342,120 @@ static func garlic_soy_chicken_bowl() -> Recipe:
 	return Recipe.new(
 		"Garlic Soy Chicken Bowl",
 		"Chicken cooked with onion, garlic and soy reduction.",
-		null,
+		load("res://Assets/UI/Thumbnails/garlic_soy_chicken_bowl.png"),
 		[chicken, onion, garlic, soy, water, oil, salt, pepper],
 		[s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17, s18, s19, s20, s21]
 	)
 
-
 static func creamy_tomato_soup() -> Recipe:
-	var tomato = Ingredient.new(Ingredient.Types.tomato, load("res://Assets/Ingredients/ground_beef.png"), 5, Global.units.UNIT)
-	var onion = Ingredient.new(Ingredient.Types.yellow_onion, load("res://Assets/Ingredients/ground_beef.png"), 1, Global.units.UNIT)
-	var garlic = Ingredient.new(Ingredient.Types.garlic, load("res://Assets/Ingredients/ground_beef.png"), 3, Global.units.UNIT)
-	var butter = Ingredient.new(Ingredient.Types.butter, load("res://Assets/Ingredients/ground_beef.png"), 20, Global.units.GRAM)
-	var broth = Ingredient.new(Ingredient.Types.chicken_broth, load("res://Assets/Ingredients/ground_beef.png"), 500, Global.units.ML)
-	var milk = Ingredient.new(Ingredient.Types.milk, load("res://Assets/Ingredients/ground_beef.png"), 150, Global.units.ML)
-	var salt = Ingredient.new(Ingredient.Types.salt, load("res://Assets/Ingredients/ground_beef.png"), 1, Global.units.TEA)
-	var pepper = Ingredient.new(Ingredient.Types.black_pepper, load("res://Assets/Ingredients/ground_beef.png"), 1, Global.units.TEA)
-	var thyme = Ingredient.new(Ingredient.Types.thyme, load("res://Assets/Ingredients/ground_beef.png"), 1, Global.units.TEA)
-	var parmesan = Ingredient.new(Ingredient.Types.parmesan, load("res://Assets/Ingredients/ground_beef.png"), 20, Global.units.GRAM)
+
+	var tomato = Ingredient.new(Ingredient.Types.tomato, load("res://Assets/Ingredients/tomato.png"), 5, Global.units.UNIT)
+	var onion = Ingredient.new(Ingredient.Types.yellow_onion, load("res://Assets/Ingredients/onion.png"), 1, Global.units.UNIT)
+	var garlic = Ingredient.new(Ingredient.Types.garlic, load("res://Assets/Ingredients/garlic.png"), 3, Global.units.UNIT)
+	var butter = Ingredient.new(Ingredient.Types.butter, load("res://Assets/Ingredients/butter.png"), 20, Global.units.GRAM)
+	var broth = Ingredient.new(Ingredient.Types.chicken_broth, load("res://Assets/Ingredients/broth.png"), 500, Global.units.ML)
+	var milk = Ingredient.new(Ingredient.Types.milk, load("res://Assets/Ingredients/milk.png"), 150, Global.units.ML)
+	var salt = Ingredient.new(Ingredient.Types.salt, load("res://Assets/Ingredients/salt.png"), 1, Global.units.TEA)
+	var pepper = Ingredient.new(Ingredient.Types.black_pepper, load("res://Assets/Ingredients/pepper.png"), 1, Global.units.TEA)
+	var thyme = Ingredient.new(Ingredient.Types.thyme, load("res://Assets/Ingredients/thyme.png"), 1, Global.units.TEA)
+	var parmesan = Ingredient.new(Ingredient.Types.parmesan, load("res://Assets/Ingredients/parmesan.png"), 20, Global.units.GRAM)
 
 	var pan = ContainerTool.new(Global.containers.PAN)
 	var pot = ContainerTool.new(Global.containers.POT)
-	var bowl = ContainerTool.new(Global.containers.BOWL)
 	var plate = ContainerTool.new(Global.containers.PLATE)
 
+	# PREP
 	var s1 = Step.new(1, "Dice onion", [], 1, [
-		{ "type": Global.actions.CUT, "ingredients": [onion] }
+		{ "type": Global.actions.CUT, "ingredients": ([onion] as Array[Ingredient]), "shape": Global.shapes.DICED }
 	])
 
 	var s2 = Step.new(2, "Mince garlic", [], 1, [
-		{ "type": Global.actions.CUT, "ingredients": [garlic] }
+		{ "type": Global.actions.CUT, "ingredients": ([garlic] as Array[Ingredient]), "shape": Global.shapes.DICED }
 	])
 
 	var s3 = Step.new(3, "Dice tomato", [], 1, [
-		{ "type": Global.actions.CUT, "ingredients": [tomato] }
+		{ "type": Global.actions.CUT, "ingredients":  ([tomato] as Array[Ingredient]), "shape": Global.shapes.DICED }
 	])
 
+	# PAN
 	var s4 = Step.new(4, "Heat pan", [], 1, [
 		{ "type": Global.actions.COOK, "container": pan, "temperature": 2 }
 	])
 
-	var s5 = Step.new(5, "Add butter to pan", [], 1, [
-		{ "type": Global.actions.ADD, "ingredients": [butter], "container": pan }
+	var s5 = Step.new(5, "Add butter", [], 1, [
+		{ "type": Global.actions.ADD, "ingredients": [butter], "container": pan, "opacity": 0.2 }
 	])
 
 	var s6 = Step.new(6, "Melt butter", [], 1, [
-		{ "type": Global.actions.WAIT, "time": 30 }
+		{ "type": Global.actions.WAIT, "time": 3 }
 	])
 
-	var s7 = Step.new(7, "Add onion to pan", [], 1, [
+	var s7 = Step.new(7, "Add onion", [], 1, [
 		{ "type": Global.actions.ADD, "ingredients": [onion], "container": pan }
 	])
 
-	var s8 = Step.new(8, "Add garlic to pan", [], 1, [
+	var s8 = Step.new(8, "Add garlic", [], 1, [
 		{ "type": Global.actions.ADD, "ingredients": [garlic], "container": pan }
 	])
 
-	var s9 = Step.new(9, "Cook onion and garlic", [], 1, [
+	var s9 = Step.new(9, "Cook aromatics", [], 1, [
 		{ "type": Global.actions.COOK, "container": pan, "temperature": 2 }
 	])
 
-	var s10 = Step.new(10, "Wait for aromatics", [], 1, [
-		{ "type": Global.actions.WAIT, "time": 60 }
+	var s10 = Step.new(10, "Wait aromatics", [], 1, [
+		{ "type": Global.actions.WAIT, "time": 5 }
 	])
 
-	var s11 = Step.new(11, "Add tomato to pan", [], 1, [
+	var s11 = Step.new(11, "Add tomato", [], 1, [
 		{ "type": Global.actions.ADD, "ingredients": [tomato], "container": pan }
 	])
 
-	var s12 = Step.new(12, "Cook tomato down", [], 1, [
+	var s12 = Step.new(12, "Cook tomato", [], 1, [
 		{ "type": Global.actions.COOK, "container": pan, "temperature": 2 }
 	])
 
-	var s13 = Step.new(13, "Wait for tomato", [], 1, [
-		{ "type": Global.actions.WAIT, "time": 180 }
+	var s13 = Step.new(13, "Wait tomato", [], 1, [
+		{ "type": Global.actions.WAIT, "time": 10 }
 	])
 
-	var s14 = Step.new(14, "Add broth to pot", [], 1, [
+	# POT
+	var s14 = Step.new(14, "Add broth", [], 1, [
 		{ "type": Global.actions.ADD, "ingredients": [broth], "container": pot }
 	])
 
-	var s15 = Step.new(15, "Transfer base to pot", [], 1, [
+	var s15 = Step.new(15, "Transfer base", [], 1, [
 		{ "type": Global.actions.ADD, "ingredients": [tomato, onion, garlic], "container": pot }
 	])
 
-	var s16 = Step.new(16, "Season soup", [], 1, [
+	var s16 = Step.new(16, "Add seasoning", [], 1, [
 		{ "type": Global.actions.ADD, "ingredients": [salt, pepper, thyme], "container": pot }
 	])
 
-	var s17 = Step.new(17, "Simmer soup", [], 1, [
+	var s17 = Step.new(17, "Simmer", [], 1, [
 		{ "type": Global.actions.COOK, "container": pot, "temperature": 2 }
 	])
 
-	var s18 = Step.new(18, "Wait for soup", [], 1, [
-		{ "type": Global.actions.WAIT, "time": 600 }
+	var s18 = Step.new(18, "Wait simmer", [], 1, [
+		{ "type": Global.actions.WAIT, "time": 20 }
 	])
 
-	var s19 = Step.new(19, "Add milk to soup", [], 1, [
+	var s19 = Step.new(19, "Add milk", [], 1, [
 		{ "type": Global.actions.ADD, "ingredients": [milk], "container": pot }
 	])
 
-	var s20 = Step.new(20, "Add parmesan to soup", [], 1, [
+	var s20 = Step.new(20, "Add parmesan", [], 1, [
 		{ "type": Global.actions.ADD, "ingredients": [parmesan], "container": pot }
 	])
 
 	var s21 = Step.new(21, "Mix soup", [], 1, [
-		{ "type": Global.actions.MIX, "ingredients": [tomato, milk, parmesan], "container": pot }
+		{ "type": Global.actions.MIX, "container": pot }
 	])
 
-	var s22 = Step.new(22, "Serve soup", [], 1, [
+	var s22 = Step.new(22, "Serve", [], 1, [
 		{ "type": Global.actions.SERVE, "ingredients": [tomato], "container": plate }
 	])
 
+	# DEPENDENCIES
 	s5.dependency = deps([s4])
 	s6.dependency = deps([s5])
 	s7.dependency = deps([s1, s6])
@@ -462,6 +465,7 @@ static func creamy_tomato_soup() -> Recipe:
 	s11.dependency = deps([s3, s10])
 	s12.dependency = deps([s11])
 	s13.dependency = deps([s12])
+
 	s15.dependency = deps([s13, s14])
 	s16.dependency = deps([s15])
 	s17.dependency = deps([s16])
@@ -474,11 +478,10 @@ static func creamy_tomato_soup() -> Recipe:
 	return Recipe.new(
 		"Creamy Tomato Soup",
 		"Tomato soup finished with milk and parmesan.",
-		null,
+		load("res://Assets/UI/Thumbnails/creamy_tomato_soup.png"),
 		[tomato, onion, garlic, butter, broth, milk, salt, pepper, thyme, parmesan],
-		[s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14, s15, s16, s17, s18, s19, s20, s21, s22]
+		[s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11,s12,s13,s14,s15,s16,s17,s18,s19,s20,s21,s22]
 	)
-
 
 static func creamy_tomato_egg_pasta() -> Recipe:
 
@@ -505,7 +508,7 @@ static func creamy_tomato_egg_pasta() -> Recipe:
 	])
 
 	var s3 = Step.new(3, "Add butter to the pan", [], 1, [
-		{ "type": Global.actions.ADD, "ingredients": ([butter] as Array[Ingredient]), "container": pan, "opacity": 0.2, "color": Color("f5e6a3") }
+		{ "type": Global.actions.ADD, "ingredients": ([butter] as Array[Ingredient]), "container": pan, "opacity": 0.2}
 	])
 
 	var s4 = Step.new(4, "Let the butter melt", [], 1, [
@@ -513,7 +516,7 @@ static func creamy_tomato_egg_pasta() -> Recipe:
 	])
 
 	var s5 = Step.new(5, "Add diced tomatoes to the melted butter", [], 1, [
-		{ "type": Global.actions.ADD, "ingredients": ([tomato] as Array[Ingredient]), "container": pan, "opacity": 0.6, "color": Color("c94a2f") }
+		{ "type": Global.actions.ADD, "ingredients": ([tomato] as Array[Ingredient]), "container": pan, "opacity": 0.6 }
 	])
 
 	var s7 = Step.new(7, "Let the tomato sauce simmer", [], 1, [
@@ -521,7 +524,7 @@ static func creamy_tomato_egg_pasta() -> Recipe:
 	])
 
 	var s8 = Step.new(8, "Add egg, milk and parmesan to the bowl", [], 1, [
-		{ "type": Global.actions.ADD, "ingredients": ([egg, milk, parmesan] as Array[Ingredient]), "container": bowl, "opacity": 0.7, "color": Color("f2e8c9") }
+		{ "type": Global.actions.ADD, "ingredients": ([egg, milk, parmesan] as Array[Ingredient]), "container": bowl, "opacity": 0.7 }
 	])
 
 	var s9 = Step.new(9, "Mix the creamy base", [], 1, [
@@ -529,11 +532,11 @@ static func creamy_tomato_egg_pasta() -> Recipe:
 	])
 
 	var s10 = Step.new(10, "Add salt to the mixture", [], 1, [
-		{ "type": Global.actions.ADD, "ingredients": ([salt] as Array[Ingredient]), "container": bowl, "opacity": 0.75, "color": Color("efe2b8") }
+		{ "type": Global.actions.ADD, "ingredients": ([salt] as Array[Ingredient]), "container": bowl, "opacity": 0.75 }
 	])
 
 	var s11 = Step.new(11, "Pour water into the pot", [], 4, [
-		{ "type": Global.actions.ADD, "ingredients": ([water] as Array[Ingredient]), "container": pot, "opacity": 0.8, "color": Color("b7d7e8") }
+		{ "type": Global.actions.ADD, "ingredients": ([water] as Array[Ingredient]), "container": pot, "opacity": 0.8 }
 	])
 
 	var s12 = Step.new(12, "Bring the water to a boil", [], 4, [
@@ -545,7 +548,7 @@ static func creamy_tomato_egg_pasta() -> Recipe:
 	])
 
 	var s14 = Step.new(14, "Add spaghetti to the boiling water", [], 1, [
-		{ "type": Global.actions.ADD, "ingredients": ([spaghetti] as Array[Ingredient]), "container": pot, "opacity": 0.85, "color": Color("e8d8a8") }
+		{ "type": Global.actions.ADD, "ingredients": ([spaghetti] as Array[Ingredient]), "container": pot, "opacity": 0.85 }
 	])
 
 	var s15 = Step.new(15, "Cook the pasta", [], 1, [
@@ -553,7 +556,7 @@ static func creamy_tomato_egg_pasta() -> Recipe:
 	])
 
 	var s16 = Step.new(16, "Combine pasta, sauce and egg mixture", [], 1, [
-		{ "type": Global.actions.ADD, "ingredients": ([spaghetti, tomato, egg] as Array[Ingredient]), "container": pan, "opacity": 0.9, "color": Color("d87c3a") }
+		{ "type": Global.actions.ADD, "ingredients": ([spaghetti, tomato, egg] as Array[Ingredient]), "container": pan, "opacity": 0.9 }
 	])
 
 	var s17 = Step.new(17, "Mix everything into a creamy pasta", [], 1, [
@@ -585,7 +588,7 @@ static func creamy_tomato_egg_pasta() -> Recipe:
 	return Recipe.new(
 		"Creamy Tomato Egg Pasta",
 		"Rich tomato pasta with egg and parmesan.",
-		load("res://Assets/UI/Thumbnails/bolognese_spaghetti.png"),
+		load("res://Assets/UI/Thumbnails/creamy_tomato_egg_pasta.png"),
 		[butter, egg, milk, parmesan, salt, spaghetti, tomato, water],
 		[s1,s2,s3,s4,s5,s7,s8,s9,s10,s11,s12,s13,s14,s15,s16,s17,s18]
 	)

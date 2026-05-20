@@ -1,8 +1,15 @@
-[gd_scene load_steps=4 format=3 uid="uid://q353p0t8nkty"]
+[gd_scene load_steps=8 format=3 uid="uid://q353p0t8nkty"]
 
 [ext_resource type="Script" uid="uid://cdi2ftp6mni7n" path="res://UIScripts/Recipe.gd" id="1_on150"]
 [ext_resource type="FontFile" uid="uid://7hbw404ideix" path="res://Assets/UI/fonts/Coiny-Regular.ttf" id="2_icdks"]
 [ext_resource type="Texture2D" uid="uid://btunjxrj5qgeg" path="res://Assets/UI/icons/back_icon.png" id="2_ktj7x"]
+[ext_resource type="FontFile" uid="uid://wiakvsj8j6ty" path="res://Assets/UI/fonts/Roboto-VariableFont_wdth,wght.ttf" id="4_ktj7x"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_icdks"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ktj7x"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_i1hmo"]
 
 [node name="Recipe" type="Control"]
 custom_minimum_size = Vector2(1080, 1920)
@@ -50,7 +57,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-expand_mode = 3
+expand_mode = 4
+stretch_mode = 5
 
 [node name="VBox" type="VBoxContainer" parent="Scroll/Vbox/Thumbnail"]
 layout_mode = 1
@@ -67,6 +75,9 @@ custom_minimum_size = Vector2(120, 120)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
+theme_override_styles/hover = SubResource("StyleBoxEmpty_icdks")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_ktj7x")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_i1hmo")
 icon = ExtResource("2_ktj7x")
 icon_alignment = 1
 expand_icon = true
@@ -109,6 +120,7 @@ theme_override_constants/margin_left = 20
 [node name="ingredients" type="Label" parent="Scroll/Vbox/Margin/Ingredients/Margin"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_ktj7x")
 theme_override_font_sizes/font_size = 50
 text = "Ingredients"
 

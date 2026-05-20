@@ -1,7 +1,14 @@
-[gd_scene load_steps=3 format=3 uid="uid://cn4p2hrww3gps"]
+[gd_scene load_steps=5 format=3 uid="uid://cn4p2hrww3gps"]
 
 [ext_resource type="FontFile" uid="uid://7hbw404ideix" path="res://Assets/UI/fonts/Coiny-Regular.ttf" id="1_2e1ae"]
 [ext_resource type="Script" uid="uid://bbu5cnfcas64y" path="res://ComponentsScripts/Classes/Thumbnail.gd" id="1_iqkrq"]
+[ext_resource type="Texture2D" uid="uid://bee13kjv4r7y7" path="res://Assets/Extras/fdsa.png" id="2_mcuue"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iqkrq"]
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
 
 [node name="Thumbnail" type="Control"]
 z_index = 1
@@ -15,22 +22,35 @@ size_flags_vertical = 3
 script = ExtResource("1_iqkrq")
 
 [node name="Button" type="Button" parent="."]
+clip_contents = true
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/hover = SubResource("StyleBoxFlat_iqkrq")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_iqkrq")
+theme_override_styles/normal = SubResource("StyleBoxFlat_iqkrq")
 
-[node name="ColorRect" type="ColorRect" parent="Button"]
-z_index = -1
+[node name="TextureRect" type="TextureRect" parent="Button"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.454524, 0.454524, 0.454524, 1)
+expand_mode = 3
+stretch_mode = 5
+
+[node name="TextureRect2" type="TextureRect" parent="Button"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_mcuue")
 
 [node name="Margin" type="MarginContainer" parent="Button"]
 layout_mode = 1
@@ -39,14 +59,15 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 10
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
 theme_override_constants/margin_right = 20
 
 [node name="Label" type="Label" parent="Button/Margin"]
 custom_minimum_size = Vector2(50, 150)
 layout_mode = 2
 size_flags_vertical = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_constants/line_spacing = 15
 theme_override_fonts/font = ExtResource("1_2e1ae")
 theme_override_font_sizes/font_size = 40
